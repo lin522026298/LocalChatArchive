@@ -6,6 +6,8 @@
 
 ## 微信 CaptureNext
 
+知道群名时，用 `conversations --query` 在所选账号直接查当前或曾观察到的群名。已有会话 ID（通常以 `@chatroom` 结尾）时，可以直接用 `--conversation` 加时间范围读消息。同名命中多个会话时先核实；查不到时区分归档缺少名称与归档缺少消息。
+
 ```powershell
 python $chat wechat conversations --account '账号标识' --query '会话名'
 python $chat wechat search --account '账号标识' --query '关键词' --limit 10
@@ -32,6 +34,8 @@ python $chat wechat export --account '账号标识' --id 'logical_id' --kind fil
 文件／图片候选来自共享内容库，不代表候选物理来源属于所选账号。只读入口不返回未归属的候选来源路径；没有当前消息自己的明示内容摘要时，不列出仅靠名称或缩略图匹配的共享候选。
 
 ## QQ Archive Next
+
+知道群名时，用 `conversations --query` 在所选账号查归档里已有的群名。名称来自留存的资料快照，可能不是现名；没有群名、群名不匹配或已知群号时可以用群号。用返回的会话 `key` 读消息；同名多结果先核实。
 
 ```powershell
 python $chat qq conversations --account '账号标识' --query '会话名'
