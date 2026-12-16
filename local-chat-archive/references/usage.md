@@ -27,7 +27,9 @@ python $chat wechat export --account '账号标识' --id 'logical_id' --kind fil
 
 `--kind video` 同理。如果 `file_video.hints[].md5` 有目标版本的明示校验值，先排除与该证据大小不符的候选（`evidence[].length_matches=false`），再交给导出复验。微信保存时可能加 `(2)` 等重名后缀；后缀和大小只用于发现候选。若同一目标版本仍有多个候选，逐个复验；`original_missing_or_not_confirmed_for_this_message` 只排除当前所选候选，若目标文件名仍不存在，可用它继续试同一消息的下一候选。若消息本身有多个仍无法区分的版本，先确认用户所指，不要试到哪个成功就用哪个。接口没有匹配项时，只报告“尚未确认／取出”，不要据此断言原件未归档。成功以 `status=linked` 和 `export_readback_verified=true` 为准，仍不证明物理来源。
 
-原生可证语音用 `--kind voice` 和 `voice.rows` 的 `file_sha`，返回归档的原生字节，不冒称已转 WAV。图片用 `--kind image --sha ... --expected-md5 ...`，MD5 必须来自 `image.hints` 中非 `thumbnail` 的消息内容字段，输出的是校验过的解码图片，不是客户端密文；需要额外密钥或无法解码时报告缺口，不自动取钥。
+原生可证语音用 `--kind voice` 和 `voice.rows` 的 `file_sha`，返回归档的原生字节，不冒称已转 WAV。图片用 `--kind image --sha ... --expected-md5 ...`，MD5 必须来自 `image.hints` 中非 `thumbnail` 的消息内容字段，输出的是校验过的解码图片，不是客户端密文。
+
+微信 0.1.3 起，消息图片优先按本条的 `img.md5` 验证。用户指定发送前原图时须验证 `img.originsourcemd5`，不能用消息图冒充。可逐个核验本条候选，不按大小直接认定。当前账号的已登记本地媒体参数由工具按需校验使用；参数缺失或不适用时报告缺口，不自动取钥。对象缺失、解码失败、内容摘要不符应分别说明。
 
 此入口基于 CaptureNext 正式归档的只读事务，支持识别已登记的恢复接管目标；不启动桌面、WebUI 或采集、不打开微信源库。维护时暂时不可用则稍后重试，不跳过 WAL 或启动写者。
 
