@@ -199,7 +199,8 @@ def main():
     try:
         if account is not None and (not account.strip() or len(account)>200 or any(ord(c)<32 for c in account)):
             raise Refusal('explicit_account_required')
-        if hasattr(args,'limit') and not(1<=args.limit<=100 and 0<=args.offset<=100000):raise Refusal('invalid_page')
+        max_offset=2**63-1 if args.platform=='wechat' else 100000
+        if hasattr(args,'limit') and not(1<=args.limit<=100 and 0<=args.offset<=max_offset):raise Refusal('invalid_page')
         if getattr(args,'query',None) is not None and len(args.query)>1000:raise Refusal('query_too_long')
         if args.operation=='export' and not re.fullmatch('[0-9a-f]{64}',args.sha):raise Refusal('invalid_attachment_hash')
         profile=json.loads(local(args.profile.absolute()).read_text('utf-8-sig'))

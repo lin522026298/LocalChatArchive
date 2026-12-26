@@ -6,6 +6,10 @@
 
 ## 微信 CaptureNext
 
+微信新版：查群公告、合并转发、引用、小程序及文章，先搜卡片内的特征词（`--message-type 49` 含打包子类型）。看 `display_text` 和 `search_match`；`is_representative=false` 时按命中观察 ID 查详情，不将它称为现行版本；`raw_only` 仅说明原始字段命中。零条检查 `empty_diagnostic` 的翻页、账号／会话观察时间与筛选范围，再试较短词；不等于客户端未收到。卡片不包含的外部网页正文、图片文字和未解析嵌套内容不保证可搜。
+
+微信文件事后下载入档后重新查同一消息的 `attachments`；另存改名可按明确长度和摘要复核，不能凭大小认定，不扫描归档外目录。图片核对 `image_role` 与 `matching_fields`，仅 `sender_original` 且对应 `img.originsourcemd5` 匹配才能说明发送前原图摘要一致；缩略图或未验证预览均不能替代。
+
 知道群名时，用 `conversations --query` 在所选账号直接查当前或曾观察到的群名。已有会话 ID（通常以 `@chatroom` 结尾）时，可以直接用 `--conversation` 加时间范围读消息。同名命中多个会话时先核实；查不到时区分归档缺少名称与归档缺少消息。
 
 ```powershell
