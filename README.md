@@ -1,6 +1,6 @@
-# Local Chat Archive · QQ／微信 Agent 检索技能
+# qq-wechat-archive · QQ／微信 Agent 检索技能
 
-一个 Windows 本地 Agent 技能：用自然语言查已归档的 QQ／微信聊天、查看上下文、取出有证据的附件。CLI 不打开聊天窗口，不占用前台或键鼠。
+仓库名为 `LocalChatArchive`，安装目录和技能名均为 `qq-wechat-archive`。这个 Windows 技能只查已归档的 QQ／微信聊天、上下文和可验证的附件，不用于查找 Codex、ChatGPT 或其他 AI 助手的会话、项目历史或工作记录。CLI 不打开聊天窗口，不占用前台或键鼠。
 
 **它是检索层，不是归档工具，也不能只靠安装 QQ 或微信就读取聊天。** 查哪种平台就搭配哪种归档工具；两种都查则分别配置：
 
@@ -14,15 +14,15 @@
 ## 安装
 
 1. 按各归档工具自己的文档准备并确认已有档案可查看。只配置需要的平台即可。不必为查询再次启动采集器，不在技能里保存数据库密钥。
-2. 安装 Windows Python 3.11 x64。在 PowerShell 中克隆此仓库，将 `local-chat-archive` 目录放入 Agent 的技能目录。Codex 默认位置示例（升级已有技能时保留原私有配置）：
+2. 安装 Windows Python 3.11 x64。只安装仓库中的 [qq-wechat-archive 子目录](https://github.com/lin522026298/LocalChatArchive/tree/main/qq-wechat-archive)，不要把仓库根目录当作技能。从旧版升级时，先将旧技能移到技能目录之外，保留原有 `local.private.json`，安装后用它替代示例配置，不要同时启用两份。以下 PowerShell 命令使用 Codex 默认位置：
 
 ```powershell
 git clone https://github.com/lin522026298/LocalChatArchive.git
 Set-Location LocalChatArchive
-$skill = Join-Path $env:USERPROFILE '.codex/skills/local-chat-archive'
+$skill = Join-Path $env:USERPROFILE '.codex/skills/qq-wechat-archive'
 if (Test-Path -LiteralPath $skill) { throw '技能已存在；请先检查已有版本和私有配置' }
 New-Item -ItemType Directory -Force -Path (Split-Path -Parent $skill) | Out-Null
-Copy-Item -LiteralPath (Resolve-Path './local-chat-archive').Path -Destination $skill -Recurse
+Copy-Item -LiteralPath (Resolve-Path './qq-wechat-archive').Path -Destination $skill -Recurse
 Copy-Item -LiteralPath './examples/profile.example.json' -Destination (Join-Path $skill 'local.private.json')
 ```
 
@@ -36,7 +36,7 @@ python -m venv ./CaptureNext/.venv
 & ./CaptureNext/.venv/Scripts/python.exe -m pip install -r ./CaptureNext/requirements.txt
 ```
 
-配置后，在有本机工具权限的 Agent 会话中可直接让它使用 `$local-chat-archive`，也可手工检查（从仓库运行 CLI 时显式传 `--profile`；下例从已安装技能运行）：
+配置后，可以在有本机工具权限的 Agent 会话中输入：“用 `$qq-wechat-archive` 查一下微信项目群里上周发的合同，先给我看前后文。”也可手工检查已配置的平台（从仓库运行 CLI 时显式传 `--profile`；下例从已安装技能运行）：
 
 ```powershell
 $chat = Join-Path $skill 'scripts/chat_archive.py'
@@ -44,7 +44,7 @@ python $chat qq accounts
 python $chat wechat accounts
 ```
 
-实际要求示例：“用刚确认的 QQ 账号，在指定群里搜合同，给我消息前后文；只有原件能验证才保存一份。”两个平台可直接按已归档的群名定位；如果已有会话 ID 或 QQ 群号，也可以直接使用。同名结果需要核实。详细选参及取件见 [技能](local-chat-archive/SKILL.md) 和 [使用说明](local-chat-archive/references/usage.md)。
+QQ 示例：“用刚确认的 QQ 账号，在指定群里搜合同，给我消息前后文；只有原件能验证才保存一份。”两个平台可直接按已归档的群名定位；如果已有会话 ID 或 QQ 群号，也可以直接使用。同名结果需要核实。详细选参及取件见 [技能](qq-wechat-archive/SKILL.md) 和 [使用说明](qq-wechat-archive/references/usage.md)。
 
 查找“改过的那份”时，先用会话前后文确定哪条消息指向修订版，再验证那条消息的原件。微信旧版源码可能漏识别另存时自动加编号的同名文件；更新技能指引本身不能替代更新 `source_dir` 指向的 CaptureNext 源码。
 

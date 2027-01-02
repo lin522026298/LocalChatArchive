@@ -5,7 +5,7 @@ import sys
 import tempfile
 import unittest
 
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'local-chat-archive/scripts'))
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'qq-wechat-archive/scripts'))
 from chat_archive import Refusal, copy_qq, qq_items
 
 

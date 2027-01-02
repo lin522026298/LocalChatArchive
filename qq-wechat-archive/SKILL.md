@@ -1,9 +1,11 @@
 ---
-name: local-chat-archive
-description: 在本机只读检索已归档的 QQ 或微信聊天、查看会话上下文、定位及提取消息里的已验证附件。用于“查 QQ/微信聊天记录、找群里/私聊发的文件、图片、语音或视频”；必须区分平台、档案和账号。不用于登录、发送消息、读取客户端密钥或自动刷新采集。
+name: qq-wechat-archive
+description: 仅用于 QQ 和微信的本地聊天归档。只读检索群聊、私聊和消息上下文，按平台、档案及账号定位并提取已验证的文件、图片、语音或视频。不用于查找 Codex、ChatGPT 或其他 AI 助手的会话、项目历史和工作记录，也不用于登录、发消息、读取客户端密钥或自动刷新采集。
 ---
 
 # 本地 QQ／微信档案检索
+
+先确认目标是 QQ 或微信聊天。仅说“查上次会话”且上下文不能确定来源时，先问清来源，不直接查询私人档案。
 
 使用本节的 CLI，不接管键鼠、不打开聊天窗口、不启动第二个采集器。工具只能读取已配置、已归档的数据；客户端已安装、已登录不等于这条记录已入档。
 
@@ -18,7 +20,7 @@ description: 在本机只读检索已归档的 QQ 或微信聊天、查看会话
 PowerShell 中可这样定义，实际路径由本技能旁的 `local.private.json` 提供，不需硬编码账号：
 
 ```powershell
-$chat = Join-Path $env:USERPROFILE '.codex/skills/local-chat-archive/scripts/chat_archive.py'
+$chat = Join-Path $env:USERPROFILE '.codex/skills/qq-wechat-archive/scripts/chat_archive.py'
 python $chat qq accounts
 python $chat wechat accounts
 ```
